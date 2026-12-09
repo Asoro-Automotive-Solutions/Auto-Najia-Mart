@@ -6,6 +6,7 @@ import "../components/admin/items-store/Escrow.css";
 import "../components/victor/MarketHome/App.css";
 import "../components/victor/MarketOrder/App.css";
 import "../components/victor/MarketSearch/App.css";
+import BuyerProviders from "../components/buyer/BuyerProviders";
 
 const workSans = localFont({
   src: [
@@ -45,7 +46,9 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${workSans.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <BuyerProviders>{children}</BuyerProviders>
+      </body>
     </html>
   );
 }

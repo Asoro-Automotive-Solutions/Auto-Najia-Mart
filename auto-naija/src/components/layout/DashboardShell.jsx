@@ -28,17 +28,17 @@ import { MdOutlineMessage } from 'react-icons/md'
 import { CgProfile } from 'react-icons/cg'
 
 const menuItems = [
-  { label: 'Dashboard', icon: LuLayoutDashboard, href: '/', key: 'dashboard' },
-  { label: 'Inventory', icon: MdOutlineInventory2, href: '/', key: 'inventory' },
-  { label: 'Orders', icon: MdOutlineShoppingCart, href: '/order-confirmation', key: 'orders' },
-  { label: 'Analytics', icon: IoAnalyticsOutline, href: '/', key: 'analytics' },
-  { label: 'Customers', icon: MdPeopleAlt, href: '/', key: 'customers' },
-  { label: 'Suppliers', icon: BsGrid3X3Gap, href: '/', key: 'suppliers' },
-  { label: 'Logistics', icon: RiTruckLine, href: '/', key: 'logistics' },
-  { label: 'Payments', icon: BsCash, href: '/', key: 'payments' },
-  { label: 'Promotions', icon: GiMegaphone, href: '/', key: 'promotions' },
-  { label: 'Catalog', icon: PiBookOpenText, href: '/', key: 'catalog' },
-  { label: 'Returns', icon: MdOutlineAssignmentReturn, href: '/', key: 'returns' },
+  { label: 'Dashboard', icon: LuLayoutDashboard, href: '/market-home', key: 'dashboard' },
+  { label: 'Inventory', icon: MdOutlineInventory2, href: '/market-search', key: 'inventory' },
+  { label: 'Orders', icon: MdOutlineShoppingCart, href: '/orders', key: 'orders' },
+  { label: 'Analytics', icon: IoAnalyticsOutline, href: '/market-home', key: 'analytics' },
+  { label: 'Customers', icon: MdPeopleAlt, href: '/profile', key: 'customers' },
+  { label: 'Suppliers', icon: BsGrid3X3Gap, href: '/seller-details', key: 'suppliers' },
+  { label: 'Logistics', icon: RiTruckLine, href: '/track-order', key: 'logistics' },
+  { label: 'Payments', icon: BsCash, href: '/secure-payment', key: 'payments' },
+  { label: 'Promotions', icon: GiMegaphone, href: '/market-home', key: 'promotions' },
+  { label: 'Catalog', icon: PiBookOpenText, href: '/market-search', key: 'catalog' },
+  { label: 'Returns', icon: MdOutlineAssignmentReturn, href: '/orders', key: 'returns' },
   { label: 'Messages', icon: CiMail, href: '/chat-screens', key: 'messages' },
   { label: 'Settings', icon: IoSettingsOutline, href: '/password-security', key: 'settings' },
   { label: 'Help', icon: LuCircleHelp, href: '/help-support', key: 'help' },
@@ -147,11 +147,11 @@ export default function DashboardShell({
             fontWeight: 500,
           }}
         >
-          <span>Home</span>
-          <span>Search</span>
-          <Link href="/seller-chat-screens" style={{ color: 'inherit', textDecoration: 'none' }}>Chat</Link>
-          <span>Order</span>
-          <span>Profile</span>
+          <Link href="/market-home" style={{ color: 'inherit', textDecoration: 'none' }}>Home</Link>
+          <Link href="/market-search" style={{ color: 'inherit', textDecoration: 'none' }}>Search</Link>
+          <Link href="/chat-screens" style={{ color: 'inherit', textDecoration: 'none' }}>Chat</Link>
+          <Link href="/orders" style={{ color: 'inherit', textDecoration: 'none' }}>Order</Link>
+          <Link href="/profile" style={{ color: 'inherit', textDecoration: 'none' }}>Profile</Link>
         </div>
       </header>
 
@@ -266,11 +266,11 @@ export default function DashboardShell({
 
       <nav className="mobileBottomNav" aria-label="Mobile navigation">
         {[
-          { label: 'Home', icon: MdHomeFilled, href: '/', key: 'dashboard' },
-          { label: 'Search', icon: IoMdSearch, href: '/', key: 'search' },
-          { label: 'Chat', icon: MdOutlineMessage, href: '/', key: 'chat' },
-          { label: 'Order', icon: MdOutlineShoppingCart, href: '/', key: 'orders' },
-          { label: 'Profile', icon: CgProfile, href: '/password-security', key: 'profile' },
+          { label: 'Home', icon: MdHomeFilled, href: '/market-home', key: 'dashboard' },
+          { label: 'Search', icon: IoMdSearch, href: '/market-search', key: 'search' },
+          { label: 'Chat', icon: MdOutlineMessage, href: '/chat-screens', key: 'chat' },
+          { label: 'Order', icon: MdOutlineShoppingCart, href: '/orders', key: 'orders' },
+          { label: 'Profile', icon: CgProfile, href: '/profile', key: 'profile' },
         ].map(({ label, icon: Icon, href, key }) => {
           const isActive = key === 'profile'
             ? activeItem === 'profile' || activeItem === 'settings' || activeItem === 'help'

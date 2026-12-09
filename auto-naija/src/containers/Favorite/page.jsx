@@ -25,6 +25,7 @@ const items = [
     fit2: 'Avalon 2019-2020',
     price: '₦37,000',
     image: brakeImg,
+    isNew: true,
   },
   {
     title: 'Premium Air Filter',
@@ -34,6 +35,7 @@ const items = [
     fit2: 'Civic 2016-2021',
     price: '₦12,500',
     image: airFilterImg,
+    isNew: true,
   },
   {
     title: 'Rear Shock Absorber',
@@ -43,15 +45,17 @@ const items = [
     fit2: '',
     price: '₦45,000',
     image: shocksImg,
+    isNew: false,
   },
   {
     title: 'Iridium Spark Plug Set (4pcs)',
     subtitle: 'Long-life Iridium Center Electrode',
     seller: 'Lagos Auto Spares',
     fit1: 'Universal fit for most modern 4-cylinder',
-    fit2: 'engines',
+    fit2: 'engines.',
     price: '₦18,500',
     image: plugsImg,
+    isNew: true,
   },
 ]
 
@@ -132,13 +136,21 @@ const Page = () => {
             fontWeight: 500,
           }}
         >
-          <Link href="/" style={{ color: 'inherit', textDecoration: 'none' }}>
+          <Link href="/market-home" style={{ color: 'inherit', textDecoration: 'none' }}>
             Home
           </Link>
-          <span>Search</span>
-          <span>Chat</span>
-          <span>Order</span>
-          <span>Profile</span>
+          <Link href="/market-search" style={{ color: 'inherit', textDecoration: 'none' }}>
+            Search
+          </Link>
+          <Link href="/chat-screens" style={{ color: 'inherit', textDecoration: 'none' }}>
+            Chat
+          </Link>
+          <Link href="/orders" style={{ color: 'inherit', textDecoration: 'none' }}>
+            Order
+          </Link>
+          <Link href="/profile" style={{ color: 'inherit', textDecoration: 'none' }}>
+            Profile
+          </Link>
         </nav>
       </header>
 
@@ -158,7 +170,7 @@ const Page = () => {
           style={{
             maxWidth: '1176px',
             margin: '0 auto',
-            paddingTop: '28px',
+            paddingTop: '40px',
           }}
         >
           <div
@@ -179,7 +191,7 @@ const Page = () => {
                 lineHeight: 1.2,
               }}
             >
-              Favourites
+              Favorites
             </div>
             <div
               style={{
@@ -198,7 +210,7 @@ const Page = () => {
             style={{
               display: 'grid',
               gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
-              gap: '18px',
+              gap: '24px',
             }}
           >
             {items.map((item) => (
@@ -247,7 +259,7 @@ const Page = () => {
                       style={{ objectFit: 'cover' }}
                     />
                   </div>
-                  <div
+                  {item.isNew && <div
                     className="favoritesFitBox"
                     style={{
                       position: 'absolute',
@@ -264,20 +276,20 @@ const Page = () => {
                     }}
                   >
                     NEW
+                  </div>}
+                  <div
+                    className="favoritesHeart"
+                    style={{
+                      position: 'absolute',
+                      top: '14px',
+                      right: '14px',
+                      color: '#BA1A1A',
+                      zIndex: 2,
+                    }}
+                    aria-label="Favorited"
+                  >
+                    <FaHeart size={20} />
                   </div>
-                </div>
-
-                <div
-                  className="favoritesHeart"
-                  style={{
-                    position: 'absolute',
-                    top: '10px',
-                    right: '10px',
-                    color: '#BA1A1A',
-                    zIndex: 2,
-                  }}
-                >
-                  <FaHeart size={18} />
                 </div>
 
                 <div
@@ -396,7 +408,7 @@ const Page = () => {
 
                   <Link
                     className="favoritesSellerButton"
-                    href="/seller-details"
+                    href="/chat-screens"
                     style={{
                       width: '100%',
                       height: '48px',
@@ -427,11 +439,11 @@ const Page = () => {
 
       <nav className="mobileBottomNav favoritesMobileBottomNav" aria-label="Mobile navigation">
         {[
-          { label: 'Home', icon: MdHomeFilled, href: '/', key: 'home' },
-          { label: 'Search', icon: IoMdSearch, href: '/', key: 'search' },
-          { label: 'Chat', icon: MdOutlineMessage, href: '/', key: 'chat' },
-          { label: 'Order', icon: MdOutlineShoppingCart, href: '/', key: 'order' },
-          { label: 'Profile', icon: CgProfile, href: '/password-security', key: 'profile' },
+          { label: 'Home', icon: MdHomeFilled, href: '/market-home', key: 'home' },
+          { label: 'Search', icon: IoMdSearch, href: '/market-search', key: 'search' },
+          { label: 'Chat', icon: MdOutlineMessage, href: '/chat-screens', key: 'chat' },
+          { label: 'Order', icon: MdOutlineShoppingCart, href: '/orders', key: 'order' },
+          { label: 'Profile', icon: CgProfile, href: '/profile', key: 'profile' },
         ].map(({ label, icon: Icon, href, key }) => (
           <Link
             key={label}

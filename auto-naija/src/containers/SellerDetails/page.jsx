@@ -364,13 +364,14 @@ const Page = () => {
           }}
         >
           {[
-            { label: 'Product Overview', active: false },
-            { label: 'Reviews', active: false },
-            { label: 'About', active: true },
-            { label: 'Refund Policy', active: false },
+            { label: 'Product Overview', active: false, href: '/product-details' },
+            { label: 'Reviews', active: false, href: '/reviews' },
+            { label: 'About', active: true, href: '/seller-details' },
+            { label: 'Refund Policy', active: false, href: '/product-details' },
           ].map((tab) => (
-            <div
+            <Link
               key={tab.label}
+              href={tab.href}
               style={{
                 padding: '14px 0 12px',
                 color: tab.active ? '#1A3C6E' : '#474556',
@@ -379,11 +380,12 @@ const Page = () => {
                 borderBottom: tab.active ? '2px solid #1A3C6E' : '2px solid transparent',
                 marginBottom: '-1px',
                 whiteSpace: 'nowrap',
+                textDecoration: 'none',
                 cursor: 'pointer',
               }}
             >
               {tab.label}
-            </div>
+            </Link>
           ))}
         </div>
 

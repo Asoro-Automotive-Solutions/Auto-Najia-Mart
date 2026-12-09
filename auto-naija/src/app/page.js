@@ -1,5 +1,14 @@
-import Soon from "../components/ComingSoon/page";
+'use client'
+
+import { useRouter } from 'next/navigation'
+import OnboardingPage from '../components/buyer/auth-pages/pages/onboarding/OnboardingPage'
 
 export default function Home() {
-  return <Soon />;
+  const router = useRouter()
+  return (
+    <OnboardingPage
+      onGetStarted={() => router.push('/register')}
+      onLogin={() => router.push('/login')}
+    />
+  )
 }

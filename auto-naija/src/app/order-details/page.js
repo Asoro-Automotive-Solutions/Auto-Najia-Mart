@@ -1,5 +1,7 @@
-import OrderDetails from '../../components/OrderDetails/page'
+'use client'
 
-export default function OrderDetailsPage() {
-	return <OrderDetails />
+import BuyerOrderDetails from '../../components/buyer/BuyerOrderDetails'
+
+export default function OrderDetailsRoute() {
+  return <BuyerOrderDetails />
 }

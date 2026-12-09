@@ -243,6 +243,7 @@ const LogoutConfirmation = () => {
           >
             <button
               type="button"
+              onClick={() => router.push('/login')}
               className="logoutConfirmationPrimary"
               style={{
                 width: '384px',
@@ -262,6 +263,7 @@ const LogoutConfirmation = () => {
 
             <button
               type="button"
+              onClick={() => router.push('/profile')}
               className="logoutConfirmationSecondary"
               style={{
                 width: '384px',

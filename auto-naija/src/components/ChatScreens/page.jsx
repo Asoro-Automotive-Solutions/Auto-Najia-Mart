@@ -3,6 +3,7 @@
 import React, { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { IoCarOutline } from 'react-icons/io5'
 import { IoMdSearch } from 'react-icons/io'
 import { BsCheckAll } from 'react-icons/bs'
@@ -56,6 +57,7 @@ const initialRecentMessages = [
 ]
 
 const ChatScreens = () => {
+  const router = useRouter()
   const [selectedMessage, setSelectedMessage] = useState(null)
   const [messageInput, setMessageInput] = useState('')
   const [recentMessages, setRecentMessages] = useState(initialRecentMessages)
@@ -93,16 +95,16 @@ const ChatScreens = () => {
   return (
     <main className={`chatScreen${selectedMessage ? ' is-conversation-open' : ''}${paymentOpen ? ' is-payment-open' : ''}`}>
       <header className="chatTopNav">
-        <Link href="/" className="chatTopNavBrand">
+        <Link href="/market-home" className="chatTopNavBrand">
           <IoCarOutline size={24} />
           <span>Auto-Naija Mart</span>
         </Link>
         <nav className="chatTopNavLinks" aria-label="Main navigation">
-          <Link href="/">Home</Link>
-          <Link href="/">Search</Link>
-          <Link href="/seller-chat-screens">Chat</Link>
-          <Link href="/">Order</Link>
-          <Link href="/password-security">Profile</Link>
+          <Link href="/market-home">Home</Link>
+          <Link href="/market-search">Search</Link>
+          <Link href="/chat-screens">Chat</Link>
+          <Link href="/orders">Order</Link>
+          <Link href="/profile">Profile</Link>
         </nav>
       </header>
       {mobileMenuOpen ? (
@@ -366,7 +368,11 @@ const ChatScreens = () => {
                   </div>
                 </div>
                 <div className="chatNegotiationPayment">
-                  <button type="button" className="chatEscrowButton">
+                  <button
+                    type="button"
+                    className="chatEscrowButton"
+                    onClick={() => router.push('/secure-payment')}
+                  >
                     <RiLock2Line size={18} />
                     <span>Pay via Escrow</span>
                   </button>
@@ -378,11 +384,11 @@ const ChatScreens = () => {
         ) : null}
       </section>
       <nav className="mobileBottomNav chatMobileBottomNav" aria-label="Mobile navigation">
-        <Link className="mobileBottomNavItem" href="/">
+        <Link className="mobileBottomNavItem" href="/market-home">
           <MdHomeFilled size={16} />
           <span>Home</span>
         </Link>
-        <Link className="mobileBottomNavItem" href="/">
+        <Link className="mobileBottomNavItem" href="/market-search">
           <IoMdSearch size={16} />
           <span>Search</span>
         </Link>
@@ -390,11 +396,11 @@ const ChatScreens = () => {
           <MdOutlineMessage size={16} />
           <span>Chat</span>
         </Link>
-        <Link className="mobileBottomNavItem" href="/">
+        <Link className="mobileBottomNavItem" href="/orders">
           <MdOutlineShoppingCart size={16} />
           <span>Order</span>
         </Link>
-        <Link className="mobileBottomNavItem" href="/password-security">
+        <Link className="mobileBottomNavItem" href="/profile">
           <CgProfile size={16} />
           <span>Profile</span>
         </Link>
